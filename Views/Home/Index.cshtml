@@ -1,0 +1,214 @@
+﻿@{
+    ViewData["Title"] = "Improve. Compete. Clutch.";
+}
+
+<!-- HERO SECTION -->
+
+<section class="clutch-hero">
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            SOUTH AFRICAN FORTNITE PRO GUIDES
+        </span>
+
+        <h1>
+            IMPROVE.<br />
+            COMPETE.<br />
+            <span>CLUTCH.</span>
+        </h1>
+
+        <p>
+            Master Fortnite with competitive guides,
+            professional coaching and advanced training.
+            Built for players who want to level up.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a class="btn btn-primary"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Get Started
+            </a>
+
+            <a href="#membership"
+               class="btn btn-outline-light">
+                Explore Memberships
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+
+<section class="container py-5">
+
+    <div class="row g-4 text-center">
+
+        <div class="col-md-3 col-6">
+            <div class="card h-100 p-4">
+                <h2>🎮</h2>
+                <h5>Pro Guides</h5>
+                <p class="text-muted">
+                    Master mechanics and strategies.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card h-100 p-4">
+                <h2>🎯</h2>
+                <h5>Pro Coaching</h5>
+                <p class="text-muted">
+                    Improve with experienced players.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card h-100 p-4">
+                <h2>🏆</h2>
+                <h5>Competitions</h5>
+                <p class="text-muted">
+                    Competitive features coming soon.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card h-100 p-4">
+                <h2>📈</h2>
+                <h5>Track Progress</h5>
+                <p class="text-muted">
+                    Develop your competitive skills.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MEMBERSHIP SECTION -->
+
+<section id="membership" class="container py-5">
+
+    <div class="text-center mb-5">
+        <span class="hero-tag">MEMBERSHIPS</span>
+        <h2 class="section-title">
+            UNLOCK YOUR POTENTIAL
+        </h2>
+        <p class="text-muted">
+            Choose your path to becoming a better player.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+     
+
+        <!-- GRINDER -->
+
+        <div class="col-lg-4 col-md-6"> 
+            <div class="membership-card">
+
+                <h4>GRINDER</h4>
+
+                <div class="plan-price">
+                    R79 <small>/month</small>
+                </div>
+
+                <p class="text-muted">
+                    Take your skills further.
+                </p>
+
+                <ul class="plan-features">
+                    <li>✓ Full guide library</li>
+                    <li>✓ Practice routines</li>
+                    <li>✓ Weekly new content</li>
+                </ul>
+
+                <a class="btn btn-primary w-100 mt-auto"
+                   asp-area=""
+                   asp-controller="Membership"
+                   asp-action="Checkout"
+                   asp-route-plan="Grinder">
+                    Get Grinder
+                </a>
+
+            </div>
+        </div>
+
+        <!-- ELITE -->
+
+        <div class="col-lg-4 col-md-6"> 
+            <div class="membership-card featured-plan">
+
+                <span class="plan-badge">
+                    RECOMMENDED
+                </span>
+
+                <h4>ELITE</h4>
+
+                <div class="plan-price">
+                    R149 <small>/month</small>
+                </div>
+
+                <p class="text-muted">
+                    Become a serious competitor.
+                </p>
+
+                <ul class="plan-features">
+                    <li>✓ Everything in Grinder</li>
+                    <li>✓ Advanced strategies</li>
+                    <li>✓ Group coaching</li>
+                </ul>
+
+                <a class="btn btn-primary w-100 mt-auto"
+                   asp-area=""
+                   asp-controller="Membership"
+                   asp-action="Checkout"
+                   asp-route-plan="Elite">
+                    Get Elite
+                </a>
+
+            </div>
+        </div>
+
+        <!-- CHAMPION -->
+
+        <div class="col-lg-4 col-md-6"> 
+            <div class="membership-card">
+
+                <h4>CHAMPION</h4>
+
+                <div class="plan-price">
+                    R299 <small>/month</small>
+                </div>
+
+                <p class="text-muted">
+                    Train like a professional.
+                </p>
+
+                <ul class="plan-features">
+                    <li>✓ Everything in Elite</li>
+                    <li>✓ Monthly VOD review</li>
+                    <li>✓ Priority support</li>
+                </ul>
+
+                <a class="btn btn-primary w-100 mt-auto"
+                   asp-area=""
+                   asp-controller="Membership"
+                   asp-action="Checkout"
+                   asp-route-plan="Champion">
+                    Get Champion
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</section> 

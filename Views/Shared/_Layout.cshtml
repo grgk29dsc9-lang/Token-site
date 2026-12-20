@@ -1,0 +1,323 @@
+﻿@using System
+
+@{
+    ViewData["Title"] ??= "Clutchova";
+
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var currentAction =
+        ViewContext.RouteData.Values["action"]?.ToString();
+
+    var currentArea =
+        ViewContext.RouteData.Values["area"]?.ToString();
+
+    bool IsActive(string controller)
+    {
+        return string.IsNullOrEmpty(currentArea) &&
+               string.Equals(
+                   currentController,
+                   controller,
+                   StringComparison.OrdinalIgnoreCase);
+    }
+
+    bool isHomePage =
+        string.IsNullOrEmpty(currentArea) &&
+        string.Equals(currentController, "Home",
+            StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(currentAction, "Index",
+            StringComparison.OrdinalIgnoreCase);
+}
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] | Clutchova</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/Clutchova.styles.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark clutch-navbar">
+
+            <div class="container-fluid px-4">
+
+                <a class="navbar-brand clutch-logo"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="logo-icon">C</span>
+                    CLUTCHOVA
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto">
+
+                        <li class="nav-item">
+                            <a id="homeNav"
+                               class="nav-link @(isHomePage ? "clutch-active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (User.IsInRole("Player") &&
+                                 !User.IsInRole("Coach") &&
+                                 !User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(IsActive("Dashboard") ? "clutch-active" : "")"
+                                       asp-area=""
+                                       asp-controller="Dashboard"
+                                       asp-action="Index">
+                                        Dashboard
+                                    </a>
+                                </li>
+                            }
+
+                            @if (User.IsInRole("Coach"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(IsActive("Coach") ? "clutch-active" : "")"
+                                       asp-area=""
+                                       asp-controller="Coach"
+                                       asp-action="Dashboard">
+                                        Coach Dashboard
+                                    </a>
+                                </li>
+                            }
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(IsActive("Admin") && currentAction == "Index" ? "clutch-active" : "")"
+                                       asp-area=""
+                                       asp-controller="Admin"
+                                       asp-action="Index">
+                                        Admin Dashboard
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link @(IsActive("Admin") && currentAction == "ManageCoaches" ? "clutch-active" : "")"
+                                       asp-area=""
+                                       asp-controller="Admin"
+                                       asp-action="ManageCoaches">
+                                        Manage Coaches
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- MESSENGER -->
+
+                            <li class="nav-item">
+                                <a class="nav-link @(IsActive("Conversation") ? "clutch-active" : "")"
+                                   asp-area=""
+                                   asp-controller="Conversation"
+                                   asp-action="Index">
+                                    Messenger
+                                </a>
+                            </li>
+
+                            <!-- PLAYER BOOKINGS -->
+                            @if (User.IsInRole("Player"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(IsActive("Booking") && currentAction == "MyBookings" ? "clutch-active" : "")"
+                                       asp-area=""
+                                       asp-controller="Booking"
+                                       asp-action="MyBookings">
+                                        My Bookings
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- COACH BOOKINGS -->
+                            @if (User.IsInRole("Coach"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(IsActive("Booking") && currentAction == "CoachBookings" ? "clutch-active" : "")"
+                                       asp-area=""
+                                       asp-controller="Booking"
+                                       asp-action="CoachBookings">
+                                        Booking Requests
+                                    </a>
+                                </li>
+                            }
+                        }
+
+                        <li class="nav-item">
+                            <a class="nav-link @(IsActive("Guides") ? "clutch-active" : "")"
+                               asp-area=""
+                               asp-controller="Guides"
+                               asp-action="Index">
+                                Guides
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(IsActive("Coaching") ? "clutch-active" : "")"
+                               asp-area=""
+                               asp-controller="Coaching"
+                               asp-action="Index">
+                                Coaching
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(IsActive("Tournaments") ? "clutch-active" : "")"
+                               asp-area=""
+                               asp-controller="Tournaments"
+                               asp-action="Index">
+                                Tournaments
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(IsActive("Games") ? "clutch-active" : "")"
+                               asp-area=""
+                               asp-controller="Games"
+                               asp-action="Index">
+                                Games
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a id="membershipNav"
+                               class="nav-link @(IsActive("Membership") || IsActive("PayPal") || IsActive("Paystack") ? "clutch-active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="membership">
+                                Membership
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <partial name="_LoginPartial" />
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="clutch-main">
+        @RenderBody()
+    </main>
+
+    <footer class="clutch-footer">
+
+        <div class="container text-center">
+
+            <h5 class="footer-brand">CLUTCHOVA</h5>
+
+            <p>Improve. Compete. Clutch.</p>
+
+            <p>Built for competitive gamers.</p>
+
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Privacy">
+                Privacy Policy
+            </a>
+
+            <hr />
+
+            <p>
+                Clutchova is an independent gaming platform
+                and is not affiliated with Epic Games.
+            </p>
+
+            <small>
+                &copy; @DateTime.Now.Year Clutchova.
+                All rights reserved.
+            </small>
+
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+
+        const isHomePage = @isHomePage.ToString().ToLowerInvariant();
+
+        function updateMembershipNavigation() {
+
+            if (!isHomePage) {
+                return;
+            }
+
+            const home = document.getElementById("homeNav");
+            const membership = document.getElementById("membershipNav");
+
+            if (!home || !membership) {
+                return;
+            }
+
+            const membershipSelected =
+                window.location.hash === "#membership";
+
+            home.classList.toggle(
+                "clutch-active",
+                !membershipSelected
+            );
+
+            membership.classList.toggle(
+                "clutch-active",
+                membershipSelected
+            );
+        }
+
+        window.addEventListener(
+            "hashchange",
+            updateMembershipNavigation
+        );
+
+        updateMembershipNavigation();
+
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html> 

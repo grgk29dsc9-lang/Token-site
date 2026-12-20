@@ -1,0 +1,160 @@
+﻿@model Clutchova.Models.Membership
+
+@{
+    ViewData["Title"] = "Secure Checkout";
+}
+
+<div class="container py-5">
+
+    <span class="hero-tag">CLUTCHOVA CHECKOUT</span>
+
+    <h1 class="section-title mt-3">
+        COMPLETE YOUR PURCHASE
+    </h1>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-lg-7">
+
+            <div class="card p-4">
+
+                <h3>Select Payment Method</h3>
+
+                <p class="text-muted">
+                    Choose how you would like to pay.
+                </p>
+
+                <!-- PAYPAL -->
+
+                <form asp-controller="PayPal"
+                      asp-action="CreateOrder"
+                      method="post">
+
+                    <input type="hidden"
+                           name="plan"
+                           value="@Model.Plan" />
+
+                    <button type="submit"
+                            class="btn btn-primary w-100 py-3 mb-3">
+                        Pay with PayPal
+                    </button>
+
+                </form>
+
+                <p class="text-muted">
+                    Sandbox test total:
+                    $@((Model.Price / Clutchova.Services.PayPalService.SandboxZarPerUsd).ToString("0.00"))
+                    USD.
+                </p>
+
+                <hr />
+
+                <!-- PAYSTACK -->
+
+                <form asp-controller="Paystack"
+                      asp-action="Initialize"
+                      method="post">
+
+                    <input type="hidden"
+                           name="plan"
+                           value="@Model.Plan" />
+
+                    <button type="submit"
+                            class="btn btn-outline-light w-100 py-3 mb-3">
+                        Pay with Card / Digital Wallet
+                    </button>
+
+                </form>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+
+                    <span class="badge border p-2">VISA</span>
+
+                    <span class="badge border p-2">Mastercard</span>
+
+                    <span class="badge border p-2">Apple Pay</span>
+
+                    <span class="badge border p-2">Google Pay</span>
+
+                    <span class="badge border p-2">Scan to Pay</span>
+
+                    <span class="badge border p-2">SnapScan</span>
+
+                    <span class="badge border p-2">EFT</span>
+
+                </div>
+
+                <p class="text-muted text-center mt-3">
+                    Available payment methods depend on your
+                    device and payment eligibility.
+                </p>
+
+                <hr />
+
+                <div class="text-center">
+
+                    <p class="mb-2">
+                        🔒 Secure Payment Processing
+                    </p>
+
+                    <small class="text-muted">
+                        Powered by PayPal and Paystack.
+                    </small>
+
+                    <p class="text-warning mt-3 mb-0">
+                        TEST MODE — No real money will be charged.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="card p-4">
+
+                <h3>Order Summary</h3>
+
+                <hr />
+
+                <h2 style="color: #c084fc;">
+                    @Model.Plan.ToUpper()
+                </h2>
+
+                <p>30-Day Premium Membership</p>
+
+                <div class="d-flex justify-content-between">
+                    <span>Membership Price</span>
+                    <strong>R @Model.Price.ToString("0.00")</strong>
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-between">
+
+                    <h4>Total</h4>
+
+                    <h4 style="color: #c084fc;">
+                        R @Model.Price.ToString("0.00")
+                    </h4>
+
+                </div>
+
+                <small class="text-muted mt-3">
+                    Your membership will activate after
+                    your payment has been verified.
+                </small>
+
+                <small class="text-muted mt-2">
+                    Valid for 30 days. No automatic renewal.
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div> 

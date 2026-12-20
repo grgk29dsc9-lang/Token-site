@@ -1,0 +1,148 @@
+﻿@{
+    ViewData["Title"] = "Choose Login";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <span class="hero-tag">WELCOME BACK</span>
+
+        <h1 class="section-title mt-3">
+            SIGN IN TO CLUTCHOVA
+        </h1>
+
+        <p class="text-muted">
+            Choose how you want to access Clutchova.
+        </p>
+
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- PLAYER -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card p-5 h-100 text-center">
+
+                <div style="font-size:75px;">🎮</div>
+
+                <h2 class="mt-3">PLAYER</h2>
+
+                <p class="text-muted">
+                    Improve your gameplay, access guides,
+                    book coaches and compete.
+                </p>
+
+                <ul class="text-start my-4">
+                    <li>Access training guides</li>
+                    <li>Book coaching sessions</li>
+                    <li>Manage your membership</li>
+                    <li>Explore multiple games</li>
+                </ul>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   asp-route-returnUrl="/Account/RedirectDashboard"
+                   class="btn btn-primary w-100 py-3 mt-auto">
+
+                    Continue as Player
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- COACH -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card p-5 h-100 text-center">
+
+                <div style="font-size:75px;">🎯</div>
+
+                <h2 class="mt-3">COACH</h2>
+
+                <p class="text-muted">
+                    Share your expertise and help
+                    competitive players improve.
+                </p>
+
+                <ul class="text-start my-4">
+                    <li>Manage your coaching profile</li>
+                    <li>Manage coaching bookings</li>
+                    <li>Set your availability</li>
+                    <li>Build your coaching business</li>
+                </ul>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   asp-route-returnUrl="/Account/RedirectDashboard"
+                   class="btn btn-outline-light w-100 py-3 mt-auto">
+
+                    Continue as Coach
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ADMINISTRATOR -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card p-5 h-100 text-center">
+
+                <div style="font-size:75px;">🛡️</div>
+
+                <h2 class="mt-3">ADMINISTRATOR</h2>
+
+                <p class="text-muted">
+                    Manage Clutchova, review coach applications
+                    and oversee platform operations.
+                </p>
+
+                <ul class="text-start my-4">
+                    <li>Review coach applications</li>
+                    <li>Manage approved coaches</li>
+                    <li>Oversee platform operations</li>
+                    <li>Manage marketplace listings</li>
+                </ul>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   asp-route-returnUrl="/Account/RedirectDashboard"
+                   class="btn btn-outline-light w-100 py-3 mt-auto">
+
+                    Continue as Administrator
+
+                </a>
+
+                <small class="text-muted mt-3">
+                    Restricted to authorised administrator accounts.
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+
+        <p>Don't have an account?</p>
+
+        <a asp-controller="Account"
+           asp-action="ChooseRegister"
+           class="btn btn-primary py-3 px-5">
+
+            Create an Account
+
+        </a>
+
+    </div>
+
+</div> 

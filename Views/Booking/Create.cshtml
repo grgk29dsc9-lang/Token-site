@@ -1,0 +1,171 @@
+﻿@model Clutchova.ViewModels.CreateBookingViewModel
+
+@{
+    ViewData["Title"] = "Request Coaching Session";
+}
+
+<div class="container py-5">
+
+    <a asp-controller="Coach"
+       asp-action="Details"
+       asp-route-id="@Model.CoachProfileId"
+       class="btn btn-outline-light mb-4">
+        ← Back to Coach
+    </a>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card p-4 p-md-5">
+
+                <span class="hero-tag">
+                    CLUTCHOVA BOOKINGS
+                </span>
+
+                <h1 class="section-title mt-3">
+                    REQUEST A SESSION
+                </h1>
+
+                <p class="text-muted">
+                    Send a coaching request to your selected coach.
+                </p>
+
+                <hr />
+
+                <h4>@ViewBag.CoachName</h4>
+
+                <p class="text-muted mb-1">
+                    @ViewBag.GameName
+                </p>
+
+                <h5 style="color:#c084fc;">
+                    @ViewBag.SpecializationName
+                </h5>
+
+                <h3 class="mt-3">
+                    R @(((decimal)ViewBag.HourlyRate).ToString("0.00"))
+                    <small class="text-muted">/ hour</small>
+                </h3>
+
+                <hr />
+
+                <form asp-controller="Booking"
+                      asp-action="Create"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           asp-for="CoachProfileId" />
+
+                    <input type="hidden"
+                           asp-for="SpecializationId" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="SessionDate"
+                               class="form-label">
+                            Session Date
+                        </label>
+
+                        <input asp-for="SessionDate"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="SessionDate"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="SessionTime"
+                               class="form-label">
+                            Session Time (South African time)
+                        </label>
+
+                        <input asp-for="SessionTime"
+                               type="time"
+                               step="1800"
+                               class="form-control" />
+
+                        <span asp-validation-for="SessionTime"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="DurationMinutes"
+                               class="form-label">
+                            Session Duration
+                        </label>
+
+                        <select asp-for="DurationMinutes"
+                                class="form-select">
+
+                            <option value="30">30 minutes</option>
+                            <option value="60">1 hour</option>
+                            <option value="90">1 hour 30 minutes</option>
+                            <option value="120">2 hours</option>
+                            <option value="150">2 hours 30 minutes</option>
+                            <option value="180">3 hours</option>
+
+                        </select>
+
+                        <span asp-validation-for="DurationMinutes"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="PlayerMessage"
+                               class="form-label">
+                            Message to Coach (Optional)
+                        </label>
+
+                        <textarea asp-for="PlayerMessage"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Tell the coach what you would like to improve...">
+                        </textarea>
+
+                        <span asp-validation-for="PlayerMessage"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="alert alert-info">
+                        Your booking will initially be a request.
+                        The coach must accept it before you can proceed
+                        to payment.
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-lg w-100">
+                        Send Booking Request →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} 

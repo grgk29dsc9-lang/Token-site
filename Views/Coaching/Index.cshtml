@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Professional Coaching";
+}
+
+<div class="container py-5">
+
+    <span class="hero-tag">CLUTCHOVA COACHING</span>
+
+    <h1 class="section-title mt-3">
+        TRAIN TO COMPETE
+    </h1>
+
+    <p class="text-muted">
+        Improve your gameplay with structured competitive training.
+    </p>
+
+    <div class="card p-4 mt-4 mb-5">
+        <h3>Join the Clutchova coaching network</h3>
+
+        <p class="text-muted">
+            Find experienced coaches or apply to become one.
+            Showcase your skills, set your hourly rate and help
+            other players improve.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+
+            <a asp-controller="Coach"
+               asp-action="Index"
+               class="btn btn-primary">
+                Browse Coaches
+            </a>
+
+            <a asp-controller="Coach"
+               asp-action="Apply"
+               class="btn btn-outline-light">
+                Become a Coach
+            </a>
+
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h2>🎯</h2>
+                <h3>Individual Coaching</h3>
+                <p>
+                    Personalized training focused on your
+                    mechanics, weaknesses and competitive skills.
+                </p>
+                <ul>
+                    <li>Individual feedback</li>
+                    <li>Mechanics training</li>
+                    <li>Personal improvement plan</li>
+                </ul>
+                <button class="btn btn-primary mt-auto" disabled>
+                    Bookings Coming Soon
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h2>👥</h2>
+                <h3>Group Coaching</h3>
+                <p>
+                    Develop your competitive skills alongside
+                    other ambitious players.
+                </p>
+                <ul>
+                    <li>Team communication</li>
+                    <li>Competitive strategies</li>
+                    <li>Group practice</li>
+                </ul>
+                <button class="btn btn-primary mt-auto" disabled>
+                    Bookings Coming Soon
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h2>🎥</h2>
+                <h3>VOD Review</h3>
+                <p>
+                    Receive feedback on your previous matches
+                    and discover opportunities to improve.
+                </p>
+                <ul>
+                    <li>Gameplay analysis</li>
+                    <li>Mistake identification</li>
+                    <li>Actionable feedback</li>
+                </ul>
+                <button class="btn btn-primary mt-auto" disabled>
+                    Bookings Coming Soon
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div> 

@@ -1,0 +1,120 @@
+﻿@model Clutchova.Models.Membership? 
+@{
+    ViewData["Title"] = "Player Dashboard";
+}
+
+<div class="container py-5">
+
+    <span class="hero-tag">PLAYER DASHBOARD</span>
+
+    <h1 class="section-title">
+        WELCOME TO <span style="color: #c084fc;">CLUTCHOVA</span>
+    </h1>
+
+    <p class="text-muted">
+        Signed in as @User.Identity?.Name
+    </p>
+
+    <div class="row g-4 mt-4">
+
+        <div class="col-md-3 col-6">
+            <div class="card p-4 h-100">
+                <p class="text-muted">Membership</p>
+                <h3 style="color: #c084fc;">
+                    @(Model?.Plan.ToUpper() ?? "NON-MEMBER") 
+                </h3>
+
+                @if (Model != null)
+                {
+                    <span class="text-success">
+                        ✓ Active Membership
+                    </span>
+
+                    <small>
+                        Expires: @Model.ExpiryDate?.ToString("dd MMM yyyy")
+                    </small>
+                }
+                else
+                {
+                    <small>No Active Membership</small> 
+                } 
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-4 h-100">
+                <p class="text-muted">Guides Completed</p>
+                <h3>0</h3>
+                <small>Start learning</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-4 h-100">
+                <p class="text-muted">Coaching Sessions</p>
+                <h3>0</h3>
+                <small>No sessions booked</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-4 h-100">
+                <p class="text-muted">Training Progress</p>
+                <h3>0%</h3>
+                <small>Your journey starts here</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4 mt-4">
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h3>🎮 Pro Guides</h3>
+                <p class="text-muted">
+                    Improve your building, editing,
+                    aiming and competitive strategies.
+                </p>
+
+                <button class="btn btn-primary" disabled>
+                    Coming Soon
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h3>🎯 Pro Coaching</h3>
+                <p class="text-muted">
+                    Learn from experienced competitive
+                    Fortnite players.
+                </p>
+
+                <button class="btn btn-primary" disabled>
+                    Coming Soon
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card p-4 mt-4">
+
+        <h3>💎 Upgrade Your Membership</h3>
+
+        <p class="text-muted">
+            Unlock premium guides, advanced strategies
+            and professional coaching.
+        </p>
+
+        <a class="btn btn-primary"
+           asp-controller="Home"
+           asp-action="Index"
+           asp-fragment="membership">
+            View Membership Plans
+        </a>
+
+    </div>
+
+</div> 

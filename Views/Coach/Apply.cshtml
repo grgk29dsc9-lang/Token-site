@@ -1,0 +1,424 @@
+﻿@model Clutchova.ViewModels.CoachApplicationFormViewModel
+
+@{
+    ViewData["Title"] = "Become a Coach";
+
+    var games = ViewBag.Games as IEnumerable<Clutchova.Models.Game>
+        ?? Enumerable.Empty<Clutchova.Models.Game>();
+}
+
+<div class="container py-5">
+    <div class="mx-auto" style="max-width:800px;">
+
+        <span class="hero-tag">CLUTCHOVA COACH NETWORK</span>
+
+        <h1 class="section-title mt-3">BECOME A COACH</h1>
+
+        <p class="text-muted">
+            Show us your experience, prove your skills
+            and join the Clutchova coaching network.
+        </p>
+
+        <div class="card p-4 mt-4">
+
+            <form asp-action="Apply" asp-controller="Coach" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <h4 class="mb-3">01. Gaming Profile</h4>
+
+                <div class="mb-3">
+                    <label asp-for="GamingUsername" class="form-label">
+                        Gaming Username
+                    </label>
+
+                    <input asp-for="GamingUsername"
+                           class="form-control"
+                           placeholder="Your gaming name" />
+
+                    <span asp-validation-for="GamingUsername"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Select Game</label>
+
+                    <select asp-for="GameId"
+                            id="gameSelect"
+                            class="form-select">
+
+                        <option value="0">Choose your game</option>
+
+                        @foreach (var game in games)
+                        {
+                            <option value="@game.Id">
+                                @game.Icon @game.Name
+                            </option>
+                        }
+
+                    </select>
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">02. Coaching Specialisation</h4>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Coaching Category</label>
+
+                    <select asp-for="CategoryId"
+                            id="categorySelect"
+                            class="form-select"
+                            disabled>
+
+                        <option value="0">Select a game first</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">Specialisations</label>
+
+                    <select asp-for="CoachingSpecializationIds"
+                            id="specializationSelect"
+                            class="form-select"
+                            multiple
+                            size="7"
+                            disabled>
+                    </select>
+
+                    <small class="text-muted">
+                        Select all specialisations you want to coach.
+                        Hold Ctrl while clicking to select multiple.
+                    </small>
+
+                </div>
+
+                <div id="dropdownError"
+                     class="text-danger mb-3"></div>
+
+                <hr />
+
+                <h4 class="mb-3">03. Experience & Achievements</h4>
+
+                <div class="mb-3">
+                    <label asp-for="Experience" class="form-label">
+                        Coaching and Competitive Experience
+                    </label>
+
+                    <textarea asp-for="Experience"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Tell us about your competitive experience, years played and coaching background."></textarea>
+
+                    <span asp-validation-for="Experience"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="CompetitiveAchievements"
+                           class="form-label">
+                        Competitive Achievements
+                    </label>
+
+                    <textarea asp-for="CompetitiveAchievements"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Tournament placements, earnings, rankings and accomplishments."></textarea>
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">04. Proof of Experience</h4>
+
+                <p class="text-muted">
+                    Provide links that help us verify your experience.
+                </p>
+
+                <div class="mb-3">
+                    <label asp-for="ProofUrl" class="form-label">
+                        Primary Proof Link (Required)
+                    </label>
+
+                    <input asp-for="ProofUrl"
+                           class="form-control"
+                           type="url"
+                           placeholder="https://..." />
+
+                    <span asp-validation-for="ProofUrl"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- TRACKER USERNAME OR URL -->
+
+                <div class="mb-3">
+                    <label asp-for="TrackerUrl" class="form-label">
+                        Game Tracker / Statistics
+                    </label>
+
+                    <input asp-for="TrackerUrl"
+                           class="form-control"
+                           type="text"
+                           placeholder="Enter your gaming username or profile URL" />
+
+                    <small class="text-muted">
+                        Enter your gaming username or paste your full profile link.
+                    </small>
+                </div>
+
+                <!-- YOUTUBE USERNAME OR URL -->
+
+                <div class="mb-3">
+                    <label asp-for="YouTubeUrl" class="form-label">
+                        YouTube Channel
+                    </label>
+
+                    <input asp-for="YouTubeUrl"
+                           class="form-control"
+                           type="text"
+                           placeholder="Enter your YouTube username or channel URL" />
+
+                    <small class="text-muted">
+                        Enter your channel username or full YouTube link.
+                    </small>
+                </div>
+
+                <!-- TWITCH USERNAME OR URL -->
+
+                <div class="mb-4">
+                    <label asp-for="TwitchUrl" class="form-label">
+                        Twitch Channel
+                    </label>
+
+                    <input asp-for="TwitchUrl"
+                           class="form-control"
+                           type="text"
+                           placeholder="Enter your Twitch username or channel URL" />
+
+                    <small class="text-muted">
+                        Enter your Twitch username or full channel link.
+                    </small>
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">05. Coaching Details</h4>
+
+                <div class="mb-3">
+                    <label asp-for="Bio" class="form-label">
+                        Your Coaching Approach
+                    </label>
+
+                    <textarea asp-for="Bio"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Explain how you plan to help players improve."></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="HourlyRate" class="form-label">
+                        Hourly Rate (ZAR)
+                    </label>
+
+                    <input asp-for="HourlyRate"
+                           class="form-control"
+                           type="number"
+                           min="1"
+                           max="10000"
+                           step="0.01"
+                           placeholder="250.00" />
+
+                    <span asp-validation-for="HourlyRate"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100 py-3">
+                    SUBMIT COACH APPLICATION
+                </button>
+
+                <p class="text-muted small mt-3 mb-0 text-center">
+                    Your application will be reviewed by the
+                    Clutchova administration team. Approval is
+                    required before your profile appears in
+                    the public marketplace.
+                </p>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const gameSelect =
+            document.getElementById("gameSelect");
+
+        const categorySelect =
+            document.getElementById("categorySelect");
+
+        const specializationSelect =
+            document.getElementById("specializationSelect");
+
+        const dropdownError =
+            document.getElementById("dropdownError");
+
+        const categoriesUrl =
+            '@Url.Action("GetCategories", "Coach")';
+
+        const specializationsUrl =
+            '@Url.Action("GetSpecializations", "Coach")';
+
+        const previousCategoryId = "@Model.CategoryId";
+
+        const previousSpecializationIds =
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.CoachingSpecializationIds));
+
+        async function loadCategories(restore = false) {
+
+            categorySelect.innerHTML =
+                '<option value="0">Select a category</option>';
+
+            specializationSelect.innerHTML = "";
+
+            categorySelect.disabled = true;
+            specializationSelect.disabled = true;
+
+            dropdownError.textContent = "";
+
+            if (!gameSelect.value || gameSelect.value === "0") {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `${categoriesUrl}?gameId=${encodeURIComponent(gameSelect.value)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load categories.");
+                }
+
+                const categories = await response.json();
+
+                categories.forEach(category => {
+
+                    const option = document.createElement("option");
+
+                    option.value = category.id;
+                    option.textContent = category.name;
+
+                    categorySelect.appendChild(option);
+
+                });
+
+                categorySelect.disabled = false;
+
+                if (restore && previousCategoryId !== "0") {
+
+                    categorySelect.value = previousCategoryId;
+
+                    if (categorySelect.value === previousCategoryId) {
+                        await loadSpecializations(
+                            previousSpecializationIds
+                        );
+                    }
+                }
+
+            }
+            catch (error) {
+
+                dropdownError.textContent =
+                    "Unable to load categories. Please try again.";
+
+                console.error(error);
+
+            }
+        }
+
+        async function loadSpecializations(selectedIds = []) {
+
+            specializationSelect.innerHTML = "";
+
+            specializationSelect.disabled = true;
+
+            dropdownError.textContent = "";
+
+            if (!categorySelect.value ||
+                categorySelect.value === "0") {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `${specializationsUrl}?categoryId=${encodeURIComponent(categorySelect.value)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load specialisations.");
+                }
+
+                const specializations = await response.json();
+
+                specializations.forEach(specialization => {
+
+                    const option = document.createElement("option");
+
+                    option.value = specialization.id;
+                    option.textContent = specialization.name;
+
+                    option.selected = selectedIds
+                        .map(String)
+                        .includes(String(specialization.id));
+
+                    specializationSelect.appendChild(option);
+
+                });
+
+                specializationSelect.disabled =
+                    specializations.length === 0;
+
+            }
+            catch (error) {
+
+                dropdownError.textContent =
+                    "Unable to load specialisations. Please try again.";
+
+                console.error(error);
+
+            }
+        }
+
+        gameSelect.addEventListener("change", async function () {
+
+            await loadCategories();
+
+        });
+
+        categorySelect.addEventListener("change", async function () {
+
+            await loadSpecializations();
+
+        });
+
+        // Restore previously selected options after validation errors.
+        if (gameSelect.value && gameSelect.value !== "0") {
+            loadCategories(true);
+        }
+
+    </script> 
+} 

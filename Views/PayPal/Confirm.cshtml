@@ -1,0 +1,54 @@
+﻿@model Clutchova.Models.Membership
+
+@{
+    ViewData["Title"] = "Confirm Payment";
+}
+
+<div class="container py-5">
+
+    <div class="card p-5 mx-auto text-center"
+         style="max-width: 600px;">
+
+        <span class="hero-tag">PAYPAL CHECKOUT</span>
+
+        <h1 class="mt-4">
+            PAYMENT APPROVED
+        </h1>
+
+        <p class="text-muted">
+            Confirm your payment to activate your membership.
+        </p>
+
+        <hr />
+
+        <h2 style="color: #c084fc;">
+            @Model.Plan.ToUpper()
+        </h2>
+
+        <p>30-Day Premium Membership</p>
+
+        <h3>R @Model.Price.ToString("0.00")</h3>
+
+        <p class="text-muted">
+            Sandbox test payment only.
+            No real money will be charged.
+        </p>
+
+        <form asp-controller="PayPal"
+              asp-action="Capture"
+              method="post">
+
+            <input type="hidden"
+                   name="orderId"
+                   value="@Model.PaymentReference" />
+
+            <button type="submit"
+                    class="btn btn-primary w-100 py-3">
+                Complete Payment
+            </button>
+
+        </form>
+
+    </div>
+
+</div> 

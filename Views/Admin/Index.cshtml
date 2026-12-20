@@ -1,0 +1,321 @@
+﻿@model IEnumerable<Clutchova.Models.CoachApplication>
+
+@{
+    ViewData["Title"] = "Coach Applications";
+
+    var applications = Model.ToList();
+
+    var pendingCount = applications.Count(a => a.Status == "Pending");
+    var approvedCount = applications.Count(a => a.Status == "Approved");
+    var rejectedCount = applications.Count(a => a.Status == "Rejected");
+}
+
+<div class="container py-5">
+
+    <span class="hero-tag">
+        CLUTCHOVA ADMINISTRATION
+    </span>
+
+    <!-- ADMIN HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3 mb-2">
+
+        <h1 class="section-title mb-0">
+            COACH APPROVAL CENTRE
+        </h1>
+
+        <a asp-controller="Admin"
+           asp-action="ManageCoaches"
+           class="btn btn-primary">
+            Manage Coaches →
+        </a>
+
+    </div>
+
+    <p class="text-muted">
+        Review coaches and approve individual specialisations.
+    </p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="row g-3 mt-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h2 style="color:#c084fc;">@pendingCount</h2>
+                <p class="mb-0">Pending Applications</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h2 class="text-success">@approvedCount</h2>
+                <p class="mb-0">Approved Specialisations</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h2 class="text-danger">@rejectedCount</h2>
+                <p class="mb-0">Rejected Applications</p>
+            </div>
+        </div>
+
+    </div>
+
+    <h3 class="mb-4">Coach Applications</h3>
+
+    @if (!applications.Any())
+    {
+        <div class="card p-5 text-center">
+            <h4>No applications yet</h4>
+            <p class="text-muted mb-0">
+                New coach applications will appear here.
+            </p>
+        </div>
+    }
+
+    @foreach (var application in applications)
+    {
+        <div class="card p-4 mb-4">
+
+            <!-- COACH INFORMATION -->
+
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                <div>
+                    <h3>@application.GamingUsername</h3>
+
+                    <p class="text-muted mb-0">
+                        @application.User?.Email
+                    </p>
+                </div>
+
+                <span class="badge align-self-start
+                    @(application.Status == "Approved"
+    ? "bg-success"
+    : application.Status == "Rejected"
+        ? "bg-danger"
+        : "bg-warning text-dark")">
+
+                    @application.Status
+
+                </span>
+
+            </div>
+
+            <hr />
+
+            <!-- GAME INFORMATION -->
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <strong>Game</strong>
+                    <p>
+                        @(application.CoachingSpecialization?.CoachingCategory?.Game?.Name ?? "Unknown game")
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Category</strong>
+                    <p>
+                        @(application.CoachingSpecialization?.CoachingCategory?.Name ?? "Unknown category")
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Specialisation</strong>
+                    <p style="color:#c084fc;">
+                        @(application.CoachingSpecialization?.Name ?? "Unknown specialisation")
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- REQUESTED HOURLY RATE -->
+
+            <div class="mt-2 mb-3">
+                <strong>Coach's Requested Hourly Rate</strong>
+
+                <h4 style="color:#c084fc;">
+                    R @application.HourlyRate.ToString("0.00") per hour
+                </h4>
+            </div>
+
+            <h5 class="mt-3">Experience</h5>
+            <p>@application.Experience</p>
+
+            <h5>Competitive Achievements</h5>
+
+            <p>
+                @(string.IsNullOrWhiteSpace(application.CompetitiveAchievements)
+                    ? "Not provided"
+                    : application.CompetitiveAchievements)
+            </p>
+
+            <h5>Coaching Approach</h5>
+
+            <p>
+                @(string.IsNullOrWhiteSpace(application.Bio)
+                    ? "Not provided"
+                    : application.Bio)
+            </p>
+
+            <!-- PROOF LINKS -->
+
+            <h5 class="mt-3">Verification & Evidence</h5>
+
+            <div class="d-flex flex-wrap gap-3">
+
+                @if (!string.IsNullOrWhiteSpace(application.ProofUrl))
+                {
+                    <a href="@application.ProofUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Primary Proof ↗
+                    </a>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(application.TrackerUrl))
+                {
+                    <a href="@application.TrackerUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Game Statistics ↗
+                    </a>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(application.YouTubeUrl))
+                {
+                    <a href="@application.YouTubeUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        YouTube ↗
+                    </a>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(application.TwitchUrl))
+                {
+                    <a href="@application.TwitchUrl"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Twitch ↗
+                    </a>
+                }
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between flex-wrap">
+
+                <small class="text-muted">
+                    Submitted:
+                    @(application.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm"))
+                </small>
+
+                @if (application.Status == "Pending")
+                {
+                    <span class="badge bg-warning text-dark">
+                        Awaiting your decision
+                    </span>
+                }
+
+            </div>
+
+            <!-- ADMIN APPROVAL -->
+            @if (application.Status == "Pending")
+            {
+                <hr />
+
+                <h5>Review this specialisation</h5>
+
+                <form asp-controller="Admin"
+                      asp-action="Approve"
+                      method="post"
+                      class="mb-3">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@application.Id" />
+
+                    <label class="form-label">
+                        Approved Hourly Rate (ZAR)
+                    </label>
+
+                    <input type="number"
+                           name="hourlyRate"
+                           class="form-control mb-3"
+                           min="1"
+                           max="10000"
+                           step="0.01"
+                           value="@application.HourlyRate.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                           required />
+
+                    <button type="submit"
+                            class="btn btn-success w-100">
+
+                        ✓ APPROVE THIS SPECIALISATION
+
+                    </button>
+
+                </form>
+
+                <form asp-controller="Admin"
+                      asp-action="Reject"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@application.Id" />
+
+                    <label class="form-label">
+                        Reason for rejection
+                    </label>
+
+                    <input type="text"
+                           name="adminNotes"
+                           class="form-control mb-3"
+                           maxlength="1000"
+                           placeholder="Optional reason..." />
+
+                    <button type="submit"
+                            class="btn btn-danger w-100">
+
+                        ✕ REJECT THIS SPECIALISATION
+
+                    </button>
+
+                </form>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(application.AdminNotes))
+            {
+                <div class="mt-3">
+                    <strong>Admin notes:</strong>
+                    <p>@application.AdminNotes</p>
+                </div>
+            }
+
+        </div>
+    }
+
+</div> 

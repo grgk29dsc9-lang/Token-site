@@ -1,0 +1,201 @@
+﻿@model IEnumerable<Clutchova.Models.CoachProfile>
+
+@{
+    ViewData["Title"] = "Find Coaches";
+
+    var games = ViewBag.Games as IEnumerable<Clutchova.Models.Game>
+        ?? Enumerable.Empty<Clutchova.Models.Game>();
+
+    var selectedGame = ViewBag.SelectedGame as string;
+}
+
+<div class="container py-5">
+
+    <span class="hero-tag">CLUTCHOVA COACHING</span>
+
+    <h1 class="section-title mt-3">
+        FIND YOUR COACH
+    </h1>
+
+    <p class="text-muted">
+        Learn from experienced players and improve your game.
+    </p>
+
+    <!-- GAME FILTER -->
+
+    <form method="get"
+          asp-controller="Coach"
+          asp-action="Index"
+          class="card p-3 my-4">
+
+        <label class="form-label">Filter by game</label>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <select name="game" class="form-select">
+
+                <option value="">All Games</option>
+
+                @foreach (var item in games)
+                {
+                    if (selectedGame == item.Name)
+                    {
+                        <option value="@item.Name" selected>
+                            @item.Name
+                        </option>
+                    }
+                    else
+                    {
+                        <option value="@item.Name">
+                            @item.Name
+                        </option>
+                    }
+                }
+
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- COACH LISTINGS -->
+
+    <div class="row g-4">
+
+        @if (!Model.Any())
+        {
+            <div class="col-12">
+
+                <div class="card p-5 text-center">
+
+                    <h3>No coaches available yet</h3>
+
+                    <p class="text-muted mb-0">
+                        Check back soon as our coaching team grows.
+                    </p>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            @foreach (var coach in Model)
+            {
+                var approvedSpecializations = coach.Specializations
+                    .Where(s =>
+                        s.CoachingSpecialization != null &&
+                        s.CoachingSpecialization.CoachingCategory != null &&
+                        s.CoachingSpecialization.CoachingCategory.Game != null &&
+                        (string.IsNullOrWhiteSpace(selectedGame) ||
+                         s.CoachingSpecialization.CoachingCategory.Game.Name == selectedGame))
+                    .ToList();
+
+                if (!approvedSpecializations.Any())
+                {
+                    continue;
+                }
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card p-4 h-100">
+
+                        <div class="d-flex justify-content-between align-items-start">
+
+                            <div>
+                                <span class="hero-tag">CLUTCHOVA COACH</span>
+
+                                <h3 class="mt-3">
+                                    @coach.DisplayName
+                                </h3>
+                            </div>
+
+                            <span style="font-size:30px;">🎯</span>
+
+                        </div>
+
+                        <p class="text-muted">
+                            @coach.Experience experience
+                        </p>
+
+                        <p>
+                            @(string.IsNullOrWhiteSpace(coach.Bio)
+                                ? "This coach has not added a biography yet."
+                                : coach.Bio)
+                        </p>
+
+                        <hr />
+
+                        <h5 class="mb-3">
+                            Approved Specialisations
+                        </h5>
+
+                        @foreach (var specialization in approvedSpecializations)
+                        {
+                            <div class="mb-3 p-3 rounded"
+                                 style="background:rgba(192,132,252,0.08);
+                                border:1px solid rgba(192,132,252,0.25);">
+
+                                <span class="hero-tag">
+                                    @specialization.CoachingSpecialization!.CoachingCategory!.Game!.Name
+                                </span>
+
+                                <p class="text-muted mt-2 mb-1">
+                                    Category:
+                                    @specialization.CoachingSpecialization.CoachingCategory.Name
+                                </p>
+
+                                <h5 style="color:#c084fc;">
+                                    @specialization.CoachingSpecialization.Name
+                                </h5>
+
+                                <h4 style="color:#c084fc;">
+                                    R @specialization.HourlyRate.ToString("0.00")
+
+                                    <small class="text-muted">
+                                        / hour
+                                    </small>
+                                </h4>
+
+                            </div>
+                        }
+
+                        <div class="mt-auto pt-3">
+
+                            @if (coach.IsAvailable)
+                            {
+                                <span class="text-success">
+                                    ● Available
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">
+                                    ● Currently unavailable
+                                </span>
+                            }
+
+                            <a asp-controller="Coach"
+                               asp-action="Details"
+                               asp-route-id="@coach.Id"
+                               class="btn btn-primary w-100 mt-3">
+
+                                View Full Profile →
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+
+</div> 

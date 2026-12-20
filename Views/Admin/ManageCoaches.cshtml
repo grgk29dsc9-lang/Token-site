@@ -1,0 +1,231 @@
+﻿@model IEnumerable<Clutchova.Models.CoachProfile>
+
+@{
+    ViewData["Title"] = "Manage Coaches";
+}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-white fw-bold">Manage Coaches</h1>
+            <p class="text-secondary">Manage coach accounts and marketplace listings.</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-outline-light">
+            Back to Applications
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card bg-dark text-white border-secondary p-4">
+            <h5>No coach profiles found.</h5>
+            <p class="text-secondary mb-0">
+                Approved coach profiles will appear here.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var coach in Model)
+            {
+                var status = !coach.IsApproved
+                    ? "Not Approved"
+                    : coach.IsSuspended
+                        ? "Suspended"
+                        : !coach.IsListed
+                            ? "Hidden from Marketplace"
+                            : "Active";
+
+                var statusClass = !coach.IsApproved
+                    ? "secondary"
+                    : coach.IsSuspended
+                        ? "danger"
+                        : !coach.IsListed
+                            ? "warning"
+                            : "success";
+
+                <div class="col-12">
+                    <div class="card bg-dark text-white border-secondary shadow">
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+
+                                <div>
+                                    <h4 class="fw-bold mb-1">
+                                        @coach.DisplayName
+                                    </h4>
+
+                                    <p class="text-secondary mb-2">
+                                        @(coach.User?.Email ?? "No email available")
+                                    </p>
+
+                                    <span class="badge bg-@statusClass">
+                                        @status
+                                    </span>
+                                </div>
+
+                                <div class="text-end">
+                                    <small class="text-secondary d-block">
+                                        Coach ID: @coach.Id
+                                    </small>
+
+                                    <small class="text-secondary">
+                                        Joined: @coach.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <hr class="border-secondary" />
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <h6 class="text-info">Coach Information</h6>
+
+                                    <p class="mb-1">
+                                        <strong>Game:</strong> @coach.Game
+                                    </p>
+
+                                    <p class="mb-1">
+                                        <strong>Experience:</strong> @coach.Experience
+                                    </p>
+
+                                    <p class="mb-1">
+                                        <strong>Default hourly rate:</strong>
+                                        R @coach.HourlyRate.ToString("0.00")
+                                    </p>
+
+                                    <p class="mb-0">
+                                        <strong>Availability:</strong>
+                                        @(coach.IsAvailable ? "Available" : "Unavailable")
+                                    </p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <h6 class="text-info">Approved Specialisations</h6>
+
+                                    @if (coach.Specializations.Any())
+                                    {
+                                        <ul class="mb-0">
+                                            @foreach (var item in coach.Specializations)
+                                            {
+                                                <li>
+                                                    @(item.CoachingSpecialization?.CoachingCategory?.Game?.Name ?? "Unknown game")
+                                                    —
+                                                    @(item.CoachingSpecialization?.Name ?? "Unknown specialisation")
+                                                    <span class="text-success">
+                                                        (R @item.HourlyRate.ToString("0.00")/hr)
+                                                    </span>
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <p class="text-secondary">
+                                            No approved specialisations.
+                                        </p>
+                                    }
+                                </div>
+
+                            </div>
+
+                            <hr class="border-secondary" />
+
+                            <div class="d-flex flex-wrap gap-2">
+
+                                @if (coach.IsSuspended)
+                                {
+                                    <form asp-action="ReinstateCoach"
+                                          method="post"
+                                          onsubmit="return confirm('Reinstate this coach?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@coach.Id" />
+
+                                        <button type="submit" class="btn btn-success">
+                                            Reinstate Coach
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="SuspendCoach"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to suspend this coach?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@coach.Id" />
+
+                                        <button type="submit" class="btn btn-danger">
+                                            Suspend Coach
+                                        </button>
+                                    </form>
+                                }
+
+                                @if (coach.IsListed)
+                                {
+                                    <form asp-action="RemoveFromMarketplace"
+                                          method="post"
+                                          onsubmit="return confirm('Remove this coach from the public marketplace?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@coach.Id" />
+
+                                        <button type="submit" class="btn btn-warning">
+                                            Remove from Marketplace
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="RestoreMarketplaceListing"
+                                          method="post"
+                                          onsubmit="return confirm('Restore this coach to the public marketplace?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@coach.Id" />
+
+                                        <button type="submit" class="btn btn-outline-success">
+                                            Restore Marketplace Listing
+                                        </button>
+                                    </form>
+                                }
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+
+</div> 

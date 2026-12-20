@@ -1,0 +1,187 @@
+﻿@{
+    ViewData["Title"] = "Pro Guides";
+
+    string plan = ViewBag.Plan ?? "Non-Member";
+
+    bool premium = plan == "Grinder" ||
+                   plan == "Elite" ||
+                   plan == "Champion";
+}
+
+<div class="container py-5">
+
+    <span class="hero-tag">CLUTCHOVA ACADEMY</span>
+
+    <h1 class="section-title mt-3">
+        MASTER YOUR GAME
+    </h1>
+
+    <p class="text-muted">
+        Develop your mechanics, game sense and competitive skills
+        with exclusive premium training guides.
+    </p>
+
+    <p>
+        Current membership:
+        <strong style="color:#c084fc;">@plan</strong>
+    </p>
+
+    @if (!premium)
+    {
+        <div class="card p-4 mt-4 mb-5">
+
+            <h3>🔒 Unlock Clutchova Academy</h3>
+
+            <p class="text-muted">
+                An active membership is required to access
+                our exclusive training guides and strategies.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-fragment="membership"
+               class="btn btn-primary">
+                View Membership Plans
+            </a>
+
+        </div>
+    }
+
+    <h3 class="mt-5 mb-4">Premium Guides</h3>
+
+    <div class="row g-4">
+
+        <!-- ADVANCED PIECE CONTROL -->
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+
+                <h2>🏆</h2>
+
+                <span style="color:#c084fc;">
+                    PREMIUM
+                </span>
+
+                <h4>Advanced Piece Control</h4>
+
+                @if (premium)
+                {
+                    <details class="mt-3">
+                        <summary>Read Guide</summary>
+
+                        <p class="mt-3">
+                            Anticipate your opponent's movement.
+                            Claim surrounding build pieces before
+                            exposing yourself to enemy fire.
+                            Practice safe right-hand peeks.
+                        </p>
+
+                    </details>
+                }
+                else
+                {
+                    <p class="text-muted">
+                        🔒 Membership required
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="membership"
+                       class="btn btn-primary mt-auto">
+                        Unlock Guide
+                    </a>
+                }
+
+            </div>
+        </div>
+
+        <!-- COMPETITIVE GAME SENSE -->
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+
+                <h2>🧠</h2>
+
+                <span style="color:#c084fc;">
+                    PREMIUM
+                </span>
+
+                <h4>Competitive Game Sense</h4>
+
+                @if (premium)
+                {
+                    <details class="mt-3">
+                        <summary>Read Guide</summary>
+
+                        <p class="mt-3">
+                            Study rotations, resource management
+                            and positioning. Review your previous
+                            matches to identify avoidable mistakes.
+                        </p>
+
+                    </details>
+                }
+                else
+                {
+                    <p class="text-muted">
+                        🔒 Membership required
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="membership"
+                       class="btn btn-primary mt-auto">
+                        Unlock Guide
+                    </a>
+                }
+
+            </div>
+        </div>
+
+        <!-- PROFESSIONAL TRAINING ROUTINE -->
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+
+                <h2>🔥</h2>
+
+                <span style="color:#c084fc;">
+                    PREMIUM
+                </span>
+
+                <h4>Professional Training Routine</h4>
+
+                @if (premium)
+                {
+                    <details class="mt-3">
+                        <summary>Read Guide</summary>
+
+                        <p class="mt-3">
+                            Start with 15 minutes of aim training,
+                            followed by 15 minutes of editing,
+                            20 minutes of realistic practice and
+                            10 minutes of match review.
+                        </p>
+
+                    </details>
+                }
+                else
+                {
+                    <p class="text-muted">
+                        🔒 Membership required
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="membership"
+                       class="btn btn-primary mt-auto">
+                        Unlock Guide
+                    </a>
+                }
+
+            </div>
+        </div>
+
+    </div>
+
+</div> 
